@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#3b0048" />
+  <title>Gửi Quỳnh yêu dấu 💞</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Đèn lồng góc -->
+  <div class="lanterns" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <h1 class="title">
+      Cảm ơn em vì tất cả, mãi mãi yêu em,<br/>
+      Chúc em luôn rạng rỡ xinh đẹp và yêu anh,<br/>
+      Yêu em nhiều lắm 💖
+    </h1>
+
+    <!-- 3 ảnh hiển thị CÙNG LÚC -->
+    <section class="gallery" aria-label="Ảnh của Quỳnh">
+      <!-- Nếu ảnh không hiển thị, mở trang ibb và lấy 'Direct link' (dạng i.ibb.co/.../ten.jpg) dán vào src -->
+      <figure class="card glow"><img src="https://i.ibb.co/yv7tLj8/image.jpg" alt="Quỳnh 1" loading="eager" decoding="async"></figure>
+      <figure class="card glow mid"><img src="https://i.ibb.co/pj65YM2Z/image.jpg" alt="Quỳnh 2" loading="eager" decoding="async"></figure>
+      <figure class="card glow"><img src="https://i.ibb.co/Fb282WPk/image.jpg" alt="Quỳnh 3" loading="eager" decoding="async"></figure>
+    </section>
+
+    <button id="heart" class="heart" aria-label="Phát nhạc">❤️</button>
+
+    <p class="from">Từ Hiếu với tất cả yêu thương 🌙</p>
+  </main>
+
+  <!-- Nhạc phát khi bấm tim -->
+  <audio id="music" src="YEU4.mp3" preload="auto"></audio>
+
+  <!-- Script hiệu ứng -->
+  <script src="script.js"></script>
+</body>
+</html>

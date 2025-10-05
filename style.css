@@ -1,0 +1,121 @@
+/* Reset & mobile niceties */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: 'Dancing Script', cursive;
+  color: #fff;
+  background: radial-gradient(circle at 20% 0%, #5b0070 0%, #1a0126 60%, #0d0016 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Đèn lồng */
+.lanterns::before, .lanterns::after {
+  content: '🏮';
+  position: fixed;
+  top: 14px;
+  font-size: clamp(22px, 4.5vw, 38px);
+  animation: swing 3.6s ease-in-out infinite;
+  z-index: 3;
+}
+.lanterns::before { left: max(10px, env(safe-area-inset-left)); }
+.lanterns::after  { right: max(10px, env(safe-area-inset-right)); animation-delay: 1.3s; }
+@keyframes swing { 0%,100%{ transform: rotate(6deg);} 50%{ transform: rotate(-6deg);} }
+
+/* Khung nội dung */
+.wrap {
+  min-height: 100dvh;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  max-width: 980px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Tiêu đề lung linh */
+.title {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.25;
+  font-size: clamp(22px, 5.4vw, 40px);
+  margin: 6px auto 0;
+  text-shadow: 0 0 14px rgba(255, 105, 180, .55), 0 0 28px rgba(255, 210, 120, .35);
+}
+
+/* Bộ ảnh: 3 ảnh cạnh nhau, bo góc, ánh tím hồng */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(10px, 2.6vw, 18px);
+  padding: 2px 4px;
+}
+.card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  outline: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 14px 32px rgba(0,0,0,.45);
+}
+.card.mid { transform: translateY(-2px); } /* ảnh giữa hơi nhô nhẹ */
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* Ánh tím hồng mộng mơ xung quanh ảnh */
+.glow::before {
+  content: '';
+  position: absolute; inset: -2px;
+  background: radial-gradient(300px 160px at 50% -10%, rgba(255,180,240,.38), rgba(204,51,255,.18) 50%, transparent 70%);
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+
+/* Nút trái tim trung tâm */
+.heart {
+  margin: 4px auto 0;
+  font-size: clamp(28px, 7vw, 46px);
+  width: clamp(64px, 18vw, 88px);
+  height: clamp(64px, 18vw, 88px);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: radial-gradient(circle at 40% 30%, #ff82b2, #ff2f7f);
+  box-shadow: 0 14px 28px rgba(255, 82, 146, .45), 0 0 28px rgba(255,100,200,.45);
+  border: none;
+  color: #fff;
+  transition: transform .15s ease;
+}
+.heart:active { transform: scale(.96); }
+
+.from {
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(18px, 4.8vw, 28px);
+  color: #ffe7ff;
+  text-shadow: 0 0 12px rgba(255, 230, 90, .55);
+  margin-top: 2px;
+}
+
+/* Tim bay */
+.float-heart {
+  position: fixed;
+  font-size: clamp(14px, 4vw, 24px);
+  z-index: 2;
+  animation: fly linear forwards;
+  text-shadow: 0 0 12px currentColor, 0 0 22px currentColor;
+}
+@keyframes fly {
+  from { transform: translateY(0) scale(1); opacity: .95; }
+  to   { transform: translateY(-92vh) scale(.7); opacity: 0; }
+}
